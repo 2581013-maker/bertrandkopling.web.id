@@ -1,0 +1,10 @@
+Nama / NIM            : Bertrand Raymond Sirait / 2581013
+GitHub repository     : https://github.com/2581013-maker/bertrandkopling.web.id
+Live Vercel URL       : (ISI: contoh https://nama-project.vercel.app)
+Custom domain         : https://bertrandkopling.web.id/
+Homepage asli (disetujui): Indofood - https://www.indofood.com/
+
+Catatan:
+- Posts page memakai post ID 13 (dua digit terakhir NIM 2581013).
+- Halaman: index.html, biodata.html, contact_us.html, posts.html, freepage.html
+- Tailwind CSS dimuat lewat CDN (@tailwindcss/browser@4); tidak ada file CSS terpisah.

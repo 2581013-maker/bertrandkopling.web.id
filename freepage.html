@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Page | Indofood &ndash; Final Project</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:outline-2">Lewati ke konten</a>
+<header class="sticky top-0 z-40 bg-white shadow">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <a href="index.html" class="rounded focus-visible:ring-2 focus-visible:ring-[#0b4ea2]"><img src="images/logo.svg" alt="Logo Indofood" class="h-10 w-auto"></a>
+    <nav aria-label="Menu utama" class="hidden lg:block">
+      <ul class="flex gap-8 text-sm font-semibold uppercase"><li><a href="index.html" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-transparent">Home</a></li><li><a href="biodata.html" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-transparent">Biodata</a></li><li><a href="contact_us.html" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-transparent">Contact Us</a></li><li><a href="posts.html" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-transparent">Posts</a></li><li><a href="freepage.html" aria-current="page" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-[#d71920] text-[#d71920]">Free Page</a></li></ul>
+    </nav>
+    <details class="relative lg:hidden">
+      <summary class="cursor-pointer list-none rounded bg-[#0b4ea2] px-4 py-3 text-sm font-bold text-white transition duration-200 hover:bg-blue-800 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]">MENU</summary>
+      <ul class="absolute right-0 mt-2 w-56 rounded bg-white p-2 text-sm font-semibold shadow-lg ring-1 ring-slate-200"><li><a href="index.html" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 ">Home</a></li><li><a href="biodata.html" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 ">Biodata</a></li><li><a href="contact_us.html" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 ">Contact Us</a></li><li><a href="posts.html" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 ">Posts</a></li><li><a href="freepage.html" aria-current="page" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 bg-slate-100 text-[#d71920]">Free Page</a></li></ul>
+    </details>
+  </div>
+</header>
+<main id="main" class="flex-1">
+<section class="bg-[#0b4ea2] text-white"><div class="mx-auto max-w-6xl px-4 py-10 md:py-14">
+  <h1 class="text-3xl font-bold md:text-5xl">Free Page</h1><p class="mt-3 text-blue-100">Penjelajah merek dan lokasi kantor pusat Indofood.</p></div></section>
+
+<section class="mx-auto max-w-6xl px-4 py-12">
+  <h2 class="text-2xl font-bold text-[#0b4ea2] md:text-3xl">Penjelajah Merek</h2>
+  <p class="mt-2 text-slate-600">Contoh merek Indofood berdasarkan kategori. Pilih kategori untuk menyaring.</p>
+  <div id="filters" class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter kategori"></div>
+  <ul id="brand-grid" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></ul>
+</section>
+
+<section class="bg-slate-100"><div class="mx-auto max-w-6xl px-4 py-12">
+  <h2 class="text-2xl font-bold text-[#0b4ea2] md:text-3xl">Lokasi Indofood Tower</h2>
+  <p class="mt-2 text-slate-600">Jl. Jend. Sudirman, Jakarta.</p>
+  <div class="mt-6 aspect-video w-full overflow-hidden rounded-lg shadow-md">
+    <iframe title="Peta lokasi Indofood Tower, Jakarta" class="h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Indofood+Tower+Jakarta&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+<footer class="bg-slate-900 text-slate-200">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div><h2 class="font-bold text-white">Halaman</h2><ul class="mt-2 space-y-1 text-sm"><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="index.html">Home</a></li><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="biodata.html">Biodata</a></li><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="contact_us.html">Contact Us</a></li><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="posts.html">Posts</a></li><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="freepage.html">Free Page</a></li></ul></div>
+    <div><h2 class="font-bold text-white">Indofood (Beranda)</h2><ul class="mt-2 space-y-1 text-sm">
+      <li><a class="inline-block py-1 hover:underline" href="index.html#about">Company</a></li>
+      <li><a class="inline-block py-1 hover:underline" href="index.html#business">Business Groups</a></li>
+      <li><a class="inline-block py-1 hover:underline" href="index.html#brands">Brands</a></li>
+      <li><a class="inline-block py-1 hover:underline" href="index.html#news">News &amp; Events</a></li></ul></div>
+    <div><h2 class="font-bold text-white">Tautan Kampus</h2><ul class="mt-2 space-y-1 text-sm">
+      <li><a class="inline-block py-1 hover:underline" href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer">FTI UNAI</a></li>
+      <li><a class="inline-block py-1 hover:underline" href="https://unai.edu/" target="_blank" rel="noopener noreferrer">UNAI Website</a></li></ul></div>
+    <div><h2 class="font-bold text-white">Pembuat</h2><p class="mt-2 text-sm">Bertrand Raymond Sirait<br>NIM 2581013</p></div>
+  </div>
+  <p class="border-t border-slate-700 px-4 py-4 text-center text-xs">Final Project Tailwind CSS &mdash; terinspirasi dari indofood.com. Bukan situs resmi PT Indofood Sukses Makmur Tbk.</p>
+</footer>
+<script>
+(function () {
+  var BRANDS = [
+    { n: 'Indomie', c: 'Noodles', d: 'Mi instan paling dikenal.' },
+    { n: 'Pop Mie', c: 'Noodles', d: 'Mi instan cup siap seduh.' },
+    { n: 'Indomilk', c: 'Dairy', d: 'Susu cair dan kental manis.' },
+    { n: 'Chitato', c: 'Snack Foods', d: 'Keripik kentang.' },
+    { n: 'Qtela', c: 'Snack Foods', d: 'Keripik singkong dan tempe.' },
+    { n: 'Bimoli', c: 'Edible Oils & Fats', d: 'Minyak goreng.' },
+    { n: 'Segitiga Biru', c: 'Flour', d: 'Tepung terigu serbaguna.' },
+    { n: 'Promina', c: 'Nutrition & Special Foods', d: 'Makanan pendamping bayi.' }
+  ];
+  var cats = ['Semua'].concat(Array.from(new Set(BRANDS.map(function (b) { return b.c; }))));
+  var active = 'Semua';
+  var filters = document.getElementById('filters');
+  var grid = document.getElementById('brand-grid');
+
+  function render() {
+    filters.textContent = '';
+    cats.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = c;
+      b.setAttribute('aria-pressed', String(c === active));
+      b.className = 'rounded-full border px-4 py-2 text-sm font-semibold transition duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b4ea2] ' +
+        (c === active ? 'border-[#0b4ea2] bg-[#0b4ea2] text-white' : 'border-slate-300 bg-white hover:border-[#0b4ea2] hover:text-[#0b4ea2]');
+      b.addEventListener('click', function () { active = c; render(); });
+      filters.appendChild(b);
+    });
+    grid.textContent = '';
+    BRANDS.filter(function (b) { return active === 'Semua' || b.c === active; }).forEach(function (b) {
+      var li = document.createElement('li');
+      li.className = 'rounded-lg border-t-4 border-[#d71920] bg-white p-5 shadow-sm transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-md';
+      var h = document.createElement('h3'); h.className = 'font-bold'; h.textContent = b.n;
+      var t = document.createElement('p'); t.className = 'mt-1 text-xs font-semibold uppercase text-[#0b4ea2]'; t.textContent = b.c;
+      var p = document.createElement('p'); p.className = 'mt-2 text-sm text-slate-600'; p.textContent = b.d;
+      li.append(h, t, p); grid.appendChild(li);
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

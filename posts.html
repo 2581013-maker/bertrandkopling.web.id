@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posts | Indofood &ndash; Final Project</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:outline-2">Lewati ke konten</a>
+<header class="sticky top-0 z-40 bg-white shadow">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <a href="index.html" class="rounded focus-visible:ring-2 focus-visible:ring-[#0b4ea2]"><img src="images/logo.svg" alt="Logo Indofood" class="h-10 w-auto"></a>
+    <nav aria-label="Menu utama" class="hidden lg:block">
+      <ul class="flex gap-8 text-sm font-semibold uppercase"><li><a href="index.html" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-transparent">Home</a></li><li><a href="biodata.html" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-transparent">Biodata</a></li><li><a href="contact_us.html" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-transparent">Contact Us</a></li><li><a href="posts.html" aria-current="page" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-[#d71920] text-[#d71920]">Posts</a></li><li><a href="freepage.html" class="inline-block py-2 border-b-2 transition duration-200 ease-in-out hover:text-[#d71920] focus-visible:outline-2 focus-visible:outline-[#0b4ea2] border-transparent">Free Page</a></li></ul>
+    </nav>
+    <details class="relative lg:hidden">
+      <summary class="cursor-pointer list-none rounded bg-[#0b4ea2] px-4 py-3 text-sm font-bold text-white transition duration-200 hover:bg-blue-800 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]">MENU</summary>
+      <ul class="absolute right-0 mt-2 w-56 rounded bg-white p-2 text-sm font-semibold shadow-lg ring-1 ring-slate-200"><li><a href="index.html" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 ">Home</a></li><li><a href="biodata.html" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 ">Biodata</a></li><li><a href="contact_us.html" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 ">Contact Us</a></li><li><a href="posts.html" aria-current="page" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 bg-slate-100 text-[#d71920]">Posts</a></li><li><a href="freepage.html" class="block rounded p-3 transition duration-200 hover:bg-slate-100 focus-visible:outline-2 ">Free Page</a></li></ul>
+    </details>
+  </div>
+</header>
+<main id="main" class="flex-1">
+<section class="bg-[#0b4ea2] text-white"><div class="mx-auto max-w-6xl px-4 py-10 md:py-14">
+  <h1 class="text-3xl font-bold md:text-5xl">Posts</h1>
+  <p class="mt-3 text-blue-100">Data diambil dengan Fetch API dari <span class="break-all">jsonplaceholder.typicode.com/posts/<span id="pid-label">13</span></span> (dua digit terakhir NIM 2581013).</p></div></section>
+
+<section class="mx-auto max-w-3xl px-4 py-12">
+  <div id="status" class="flex items-center gap-3 rounded bg-slate-50 p-4 text-slate-600" role="status">
+    <svg class="h-5 w-5 animate-spin text-[#0b4ea2]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"/><path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+    <span>Memuat data...</span>
+  </div>
+
+  <div id="error" class="hidden rounded border border-red-300 bg-red-50 p-4 text-red-700" role="alert">
+    <p id="error-msg" class="font-semibold"></p>
+    <button id="retry" type="button" class="mt-3 rounded bg-[#d71920] px-5 py-3 text-sm font-bold text-white transition duration-200 hover:bg-red-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b4ea2]">Coba lagi</button>
+  </div>
+
+  <article id="post" class="hidden overflow-hidden rounded-lg border-t-4 border-[#0b4ea2] bg-white shadow-md transition duration-200 hover:shadow-lg">
+    <div class="p-6">
+      <p class="inline-block rounded-full bg-[#0b4ea2] px-3 py-1 text-xs font-bold text-white">Post ID: <span id="post-id"></span></p>
+      <p class="mt-2 text-xs text-slate-500">User ID: <span id="post-user"></span></p>
+      <h2 id="post-title" class="mt-4 text-xl font-bold capitalize md:text-2xl"></h2>
+      <p id="post-body" class="mt-4 whitespace-pre-line leading-relaxed text-slate-700"></p>
+    </div>
+  </article>
+</section></main>
+<footer class="bg-slate-900 text-slate-200">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div><h2 class="font-bold text-white">Halaman</h2><ul class="mt-2 space-y-1 text-sm"><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="index.html">Home</a></li><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="biodata.html">Biodata</a></li><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="contact_us.html">Contact Us</a></li><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="posts.html">Posts</a></li><li><a class="inline-block py-1 hover:underline focus-visible:outline-2" href="freepage.html">Free Page</a></li></ul></div>
+    <div><h2 class="font-bold text-white">Indofood (Beranda)</h2><ul class="mt-2 space-y-1 text-sm">
+      <li><a class="inline-block py-1 hover:underline" href="index.html#about">Company</a></li>
+      <li><a class="inline-block py-1 hover:underline" href="index.html#business">Business Groups</a></li>
+      <li><a class="inline-block py-1 hover:underline" href="index.html#brands">Brands</a></li>
+      <li><a class="inline-block py-1 hover:underline" href="index.html#news">News &amp; Events</a></li></ul></div>
+    <div><h2 class="font-bold text-white">Tautan Kampus</h2><ul class="mt-2 space-y-1 text-sm">
+      <li><a class="inline-block py-1 hover:underline" href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer">FTI UNAI</a></li>
+      <li><a class="inline-block py-1 hover:underline" href="https://unai.edu/" target="_blank" rel="noopener noreferrer">UNAI Website</a></li></ul></div>
+    <div><h2 class="font-bold text-white">Pembuat</h2><p class="mt-2 text-sm">Bertrand Raymond Sirait<br>NIM 2581013</p></div>
+  </div>
+  <p class="border-t border-slate-700 px-4 py-4 text-center text-xs">Final Project Tailwind CSS &mdash; terinspirasi dari indofood.com. Bukan situs resmi PT Indofood Sukses Makmur Tbk.</p>
+</footer>
+<script>
+(function () {
+  // NIM 2581013 -> dua digit terakhir "13" -> post 13 (nol di depan dihapus; "00" -> 100)
+  var NIM = '2581013';
+  var n = parseInt(NIM.slice(-2), 10);
+  var POST_ID = n === 0 ? 100 : n;
+  var URL_API = 'https://jsonplaceholder.typicode.com/posts/' + POST_ID;
+  document.getElementById('pid-label').textContent = POST_ID;
+
+  var statusEl = document.getElementById('status');
+  var errorEl = document.getElementById('error');
+  var postEl = document.getElementById('post');
+
+  function showError(msg) {
+    statusEl.classList.add('hidden'); postEl.classList.add('hidden');
+    document.getElementById('error-msg').textContent = msg;
+    errorEl.classList.remove('hidden');
+  }
+
+  function load() {
+    errorEl.classList.add('hidden'); postEl.classList.add('hidden');
+    statusEl.classList.remove('hidden');
+
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 10000);
+
+    fetch(URL_API, { signal: ctrl.signal })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data !== 'object' || !data.id) {
+          showError('Tidak ada post yang ditemukan untuk ID ' + POST_ID + '.');
+          return;
+        }
+        document.getElementById('post-id').textContent = data.id;
+        document.getElementById('post-user').textContent = data.userId;
+        document.getElementById('post-title').textContent = data.title;
+        document.getElementById('post-body').textContent = data.body;
+        statusEl.classList.add('hidden');
+        postEl.classList.remove('hidden');
+      })
+      .catch(function (err) {
+        showError(err.name === 'AbortError'
+          ? 'Permintaan terlalu lama (timeout). Periksa koneksi internet lalu coba lagi.'
+          : 'Gagal mengambil data (' + err.message + '). Periksa koneksi internet lalu coba lagi.');
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  document.getElementById('retry').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
